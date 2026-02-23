@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#07070a" />
+  <title>Quebrando o Sistema</title>
+  <meta name="description" content="Um guia direto e prático para virar a chave e começar a construir liberdade. Acesso imediato após a compra." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#07070a;
+      --bg2:#0b0b10;
+      --txt:#f2f2f5;
+      --muted:#b9bac6;
+      --red:#ff1e2d;
+      --red2:#a40012;
+      --stroke:#ffffff12;
+      --shadow: 0 14px 44px rgba(0,0,0,.58);
+      --glow: 0 0 22px rgba(255,30,45,.35), 0 0 58px rgba(255,30,45,.14);
+      --r: 18px;
+      --r2: 26px;
+      --max: 1040px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Montserrat", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--txt);
+      background:
+        radial-gradient(1100px 650px at 18% 10%, rgba(255,30,45,.20), transparent 60%),
+        radial-gradient(900px 600px at 85% 30%, rgba(164,0,18,.16), transparent 55%),
+        radial-gradient(1200px 700px at 50% 120%, rgba(255,30,45,.10), transparent 60%),
+        linear-gradient(180deg, var(--bg), var(--bg2));
+      overflow-x:hidden;
+    }
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 20px}
+
+    /* Topbar */
+    .topbar{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(180deg, rgba(7,7,10,.90), rgba(7,7,10,.55));
+      border-bottom:1px solid var(--stroke);
+    }
+    .topbar .inner{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:14px; padding:14px 0;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px;
+      font-weight:900;
+      text-transform:uppercase;
+      letter-spacing:.7px;
+      font-size:13px;
+      color:#ffffffde;
+    }
+    .logoMark{
+      width:40px;height:40px;border-radius:14px;
+      border:1px solid rgba(255,255,255,.14);
+      background: radial-gradient(circle at 30% 30%, rgba(255,30,45,.95), rgba(255,30,45,.22));
+      box-shadow: var(--glow);
+      flex:0 0 auto;
+    }
+    .badge{
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,30,45,.35);
+      background: rgba(255,30,45,.09);
+      box-shadow: var(--glow);
+      font-weight:900;
+      font-size:12px;
+    }
+    .nav{
+      display:flex; align-items:center; gap:16px;
+      font-size:12px;
+      font-weight:900;
+      text-transform:uppercase;
+      letter-spacing:.45px;
+      color:#ffffffc6;
+    }
+    .nav a{opacity:.92}
+    .nav a:hover{opacity:1}
+    .cta-small{
+      padding:10px 14px;
+      border-radius:999px;
+      border:1px solid rgba(255,30,45,.45);
+      background: linear-gradient(180deg, rgba(255,30,45,.20), rgba(255,30,45,.06));
+      box-shadow: var(--glow);
+      font-weight:950;
+      font-size:12px;
+      text-transform:uppercase;
+      letter-spacing:.5px;
+      white-space:nowrap;
+    }
+    @media (max-width: 900px){ .nav{display:none} }
+
+    /* Hero */
+    .hero{
+      position:relative;
+      padding: 56px 0 28px;
+      isolation:isolate;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 22px;
+      align-items:stretch;
+    }
+    @media (max-width: 900px){ .grid{grid-template-columns:1fr} }
+
+    .h1{
+      margin:0 0 10px;
+      font-size: clamp(34px, 4.2vw, 58px);
+      line-height:1.02;
+      font-weight:1000;
+      letter-spacing:-.8px;
+      text-transform:uppercase;
+      text-shadow: 0 10px 40px rgba(0,0,0,.55);
+    }
+    .h1 .red{color:var(--red); text-shadow: var(--glow);}
+    .sub{
+      margin:0 0 18px;
+      max-width: 62ch;
+      color:#ffffffc9;
+      line-height:1.6;
+      font-size: clamp(14px, 1.25vw, 18px);
+      font-weight:650;
+    }
+
+    .actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:14px}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      color: #fff;
+      font-weight: 950;
+      letter-spacing:.45px;
+      text-transform:uppercase;
+      font-size: 12px;
+      box-shadow: 0 8px 22px rgba(0,0,0,.35);
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+      user-select:none;
+    }
+    .btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.14)}
+    .btn.primary{
+      background: linear-gradient(180deg, rgba(255,30,45,.95), rgba(164,0,18,.82));
+      border-color: rgba(255,30,45,.55);
+      box-shadow: var(--glow), var(--shadow);
+    }
+    .btn.primary:hover{transform: translateY(-2px)}
+    .dot{
+      width:10px;height:10px;border-radius:999px;
+      background:#fff;
+      box-shadow: 0 0 14px rgba(255,255,255,.35);
+      flex:0 0 auto;
+    }
+
+    .hero-meta{
+      display:flex; gap:10px; flex-wrap:wrap;
+      margin-top: 16px;
+      color:#ffffffad;
+      font-weight:900;
+      font-size:12px;
+      text-transform:uppercase;
+      letter-spacing:.45px;
+    }
+    .pill{
+      display:inline-flex; align-items:center; gap:10px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+    }
+    .pill i{
+      width:8px; height:8px; border-radius:99px;
+      background: rgba(255,30,45,.92);
+      box-shadow: var(--glow);
+      display:inline-block;
+    }
+
+    /* Lado direito (card simples, sem spoiler) */
+    .side{
+      position:relative;
+      padding: 18px;
+      border-radius: var(--r2);
+      border:1px solid rgba(255,255,255,.10);
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      min-height: 320px;
+    }
+    .side:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(520px 260px at 20% 0%, rgba(255,30,45,.26), transparent 65%),
+        radial-gradient(440px 220px at 100% 30%, rgba(255,30,45,.12), transparent 60%);
+      opacity:.9;
+      pointer-events:none;
+    }
+    .box{
+      position:relative; z-index:1;
+      display:flex; flex-direction:column; gap:12px; height:100%;
+      justify-content:space-between;
+    }
+    .mini{
+      padding: 8px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.22);
+      font-weight:950;
+      font-size:11px;
+      text-transform:uppercase;
+      letter-spacing:.5px;
+      color:#ffffffd6;
+      display:inline-flex;
+      width:max-content;
+    }
+    .box h3{
+      margin:0;
+      font-weight:1000;
+      text-transform:uppercase;
+      letter-spacing:.6px;
+      font-size:14px;
+    }
+    .box p{
+      margin:0;
+      color:#ffffffc8;
+      font-weight:650;
+      line-height:1.55;
+      font-size:13px;
+    }
+    .divider{height:1px;background:rgba(255,255,255,.08);}
+
+    /* Correntes (fundo) */
+    .chains{
+      position:absolute;
+      inset:-40px -40px -40px -40px;
+      z-index:-1;
+      opacity:.55;
+      filter: drop-shadow(0 20px 24px rgba(0,0,0,.65));
+      pointer-events:none;
+      transition: transform .12s ease;
+    }
+    .chain{
+      position:absolute;
+      width: 26%;
+      min-width: 160px;
+      top:-8%;
+      bottom:-8%;
+      background-repeat: repeat-y;
+      background-size: 120px auto;
+      transform-origin: center;
+      opacity:.95;
+      animation: sway 3.6s ease-in-out infinite;
+      --r: 2deg;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='220' viewBox='0 0 120 220'%3E%3Cdefs%3E%3CradialGradient id='g' cx='30%25' cy='25%25' r='80%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='.18'/%3E%3Cstop offset='45%25' stop-color='%23ffffff' stop-opacity='.07'/%3E%3Cstop offset='100%25' stop-color='%23ffffff' stop-opacity='.02'/%3E%3C/radialGradient%3E%3ClinearGradient id='m' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff1e2d' stop-opacity='.14'/%3E%3Cstop offset='100%25' stop-color='%23000000' stop-opacity='.0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='220' fill='none'/%3E%3Cg transform='translate(60 14)'%3E%3Cg fill='none' stroke='url(%23g)' stroke-width='10' stroke-linecap='round'%3E%3Cellipse cx='0' cy='18' rx='26' ry='18'/%3E%3Cellipse cx='0' cy='70' rx='26' ry='18'/%3E%3Cellipse cx='0' cy='122' rx='26' ry='18'/%3E%3Cellipse cx='0' cy='174' rx='26' ry='18'/%3E%3C/g%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.06' stroke-width='2'%3E%3Cellipse cx='0' cy='18' rx='31' ry='23'/%3E%3Cellipse cx='0' cy='70' rx='31' ry='23'/%3E%3Cellipse cx='0' cy='122' rx='31' ry='23'/%3E%3Cellipse cx='0' cy='174' rx='31' ry='23'/%3E%3C/g%3E%3C/g%3E%3Crect width='120' height='220' fill='url(%23m)'/%3E%3C/svg%3E");
+    }
+    .chain:nth-child(1){left: 4%;  transform: rotate(-2deg); animation-delay: .0s; }
+    .chain:nth-child(2){left: 28%; transform: rotate( 1deg); animation-delay: .7s; opacity:.65}
+    .chain:nth-child(3){left: 56%; transform: rotate(-1deg); animation-delay: .3s; opacity:.75}
+    .chain:nth-child(4){left: 82%; transform: rotate( 2deg); animation-delay: .9s; opacity:.60}
+    @keyframes sway{
+      0%{ transform: translateY(0) rotate(var(--r)); }
+      50%{ transform: translateY(10px) rotate(calc(var(--r) * -1)); }
+      100%{ transform: translateY(0) rotate(var(--r)); }
+    }
+
+    /* Sections */
+    section{padding: 26px 0}
+    .section-title{
+      display:flex; align-items:flex-end; justify-content:space-between; gap:12px;
+      margin-bottom: 12px;
+    }
+    .section-title h2{
+      margin:0;
+      font-size: 14px;
+      text-transform:uppercase;
+      letter-spacing:.65px;
+      font-weight:1000;
+    }
+    .line{
+      height:1px; flex:1;
+      background: linear-gradient(90deg, rgba(255,30,45,.52), rgba(255,255,255,.06));
+      border-radius:99px;
+      opacity:.9;
+    }
+
+    .cards3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 900px){ .cards3{grid-template-columns:1fr} }
+
+    .card{
+      padding: 18px;
+      border-radius: var(--r);
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+      position:relative;
+      overflow:hidden;
+    }
+    .card:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(520px 200px at 10% 0%, rgba(255,30,45,.14), transparent 55%);
+      opacity:.8;
+      pointer-events:none;
+    }
+    .card h3{
+      margin:0 0 8px;
+      font-size: 13px;
+      text-transform:uppercase;
+      letter-spacing:.55px;
+      font-weight:1000;
+    }
+    .card p{
+      margin:0;
+      color:#ffffffc0;
+      line-height:1.55;
+      font-size:14px;
+      font-weight:650;
+    }
+
+    /* FAQ */
+    details{
+      border-radius: var(--r);
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.02);
+      padding: 14px;
+      box-shadow: 0 10px 26px rgba(0,0,0,.30);
+    }
+    details summary{
+      cursor:pointer;
+      font-weight:1000;
+      text-transform:uppercase;
+      letter-spacing:.5px;
+      list-style:none;
+      outline:none;
+      font-size:12px;
+    }
+    details summary::-webkit-details-marker{display:none}
+    details p{color:#ffffffc0; line-height:1.6; margin:10px 0 0; font-size:14px; font-weight:650}
+
+    /* Final CTA */
+    .ctaBox{
+      border-radius: 28px;
+      border:1px solid rgba(255,255,255,.12);
+      background: linear-gradient(180deg, rgba(255,30,45,.14), rgba(255,255,255,.02));
+      box-shadow: var(--glow), var(--shadow);
+      padding: 18px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 14px;
+      flex-wrap:wrap;
+      overflow:hidden;
+      position:relative;
+    }
+    .ctaBox:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(600px 240px at 20% 0%, rgba(255,30,45,.20), transparent 60%);
+      pointer-events:none;
+      opacity:.9;
+    }
+    .ctaBox .left{position:relative; z-index:1; max-width: 72ch}
+    .ctaBox h2{margin:0 0 6px; text-transform:uppercase; letter-spacing:.7px; font-weight:1000}
+    .ctaBox p{margin:0; color:#ffffffc8; line-height:1.5; font-weight:650; font-size:14px}
+
+    .footer{
+      padding: 18px 0 26px;
+      border-top: 1px solid var(--stroke);
+      color:#ffffff8f;
+      font-size:12px;
+      font-weight:650;
+    }
+  </style>
+</head>
+
+<body>
+  <script>
+    // seu checkout
+    const CHECKOUT_URL = "https://pay.kirvano.com/f2ff48ce-7eb0-4b77-95da-cbde733fefd1";
+  </script>
+
+  <header class="topbar">
+    <div class="wrap inner">
+      <div class="brand">
+        <span class="logoMark" aria-hidden="true"></span>
+        <span>Quebrando o <span class="badge">Sistema</span></span>
+      </div>
+
+      <nav class="nav" aria-label="Navegação">
+        <a href="#beneficios">benefícios</a>
+        <a href="#recebe">o que recebe</a>
+        <a href="#faq">faq</a>
+      </nav>
+
+      <a class="cta-small" id="ctaTop" href="#" target="_blank" rel="noopener">Comprar</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="chains" aria-hidden="true">
+        <div class="chain"></div><div class="chain"></div><div class="chain"></div><div class="chain"></div>
+      </div>
+
+      <div class="wrap">
+        <div class="grid">
+          <div>
+            <h1 class="h1"><span class="red">Quebre</span> o Sistema</h1>
+            <p class="sub">
+              Um guia <b>direto e prático</b> pra você parar de ficar travado e começar a construir
+              disciplina, clareza e uma rota real pra sua liberdade.
+            </p>
+
+            <div class="actions">
+              <a class="btn primary" id="btnCheckout1" href="#" target="_blank" rel="noopener">
+                <span class="dot" aria-hidden="true"></span>
+                Ir pro checkout
+              </a>
+              <a class="btn" href="#recebe">Ver o que eu recebo</a>
+            </div>
+
+            <div class="hero-meta">
+              <span class="pill"><i></i> acesso imediato</span>
+              <span class="pill"><i></i> sem enrolação</span>
+              <span class="pill"><i></i> passo a passo</span>
+            </div>
+          </div>
+
+          <aside class="side" aria-label="Resumo sem spoiler">
+            <div class="box">
+              <div>
+                <span class="mini">SEM SPOILER</span>
+                <h3>Prévia do que você vai sentir</h3>
+                <p>
+                  Você vai entender o “jogo” com clareza, enxergar onde você se sabota e
+                  sair com um plano simples de execução.
+                </p>
+              </div>
+
+              <div class="divider"></div>
+
+              <div>
+                <h3>Entrega</h3>
+                <p>Após a compra, você recebe o material completo e começa na hora.</p>
+              </div>
+
+              <div class="divider"></div>
+
+              <div>
+                <h3>Objetivo</h3>
+                <p>Menos teoria. Mais ação. Mais resultado. Sem depender de motivação.</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="beneficios">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>Por que isso funciona</h2><div class="line"></div>
+        </div>
+
+        <div class="cards3">
+          <div class="card">
+            <h3>Clareza brutal</h3>
+            <p>Você para de rodar em círculos e entende o que fazer primeiro.</p>
+          </div>
+          <div class="card">
+            <h3>Disciplina prática</h3>
+            <p>Um sistema simples pra agir todo dia, mesmo sem motivação.</p>
+          </div>
+          <div class="card">
+            <h3>Rota de liberdade</h3>
+            <p>Você sai com um plano de execução aplicável na vida real.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="recebe">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>O que você vai receber</h2><div class="line"></div>
+        </div>
+
+        <div class="cards3">
+          <div class="card">
+            <h3>Material completo</h3>
+            <p>O conteúdo em PDF, organizado e fácil de aplicar.</p>
+          </div>
+          <div class="card">
+            <h3>Passo a passo</h3>
+            <p>Estrutura pra você sair do “vou fazer” pro “tô fazendo”.</p>
+          </div>
+          <div class="card">
+            <h3>Checklists</h3>
+            <p>Pra manter consistência e medir evolução sem se enganar.</p>
+          </div>
+        </div>
+
+        <div style="height:14px"></div>
+
+        <div class="card">
+          <h3>Importante</h3>
+          <p>
+            Essa página é só uma chamada. O conteúdo completo é entregue
+            <b>após a compra</b>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>FAQ</h2><div class="line"></div>
+        </div>
+
+        <div class="cards3" style="grid-template-columns: 1fr 1fr;">
+          <details open>
+            <summary>Como eu recebo?</summary>
+            <p>Após o pagamento, o acesso ao material é liberado imediatamente.</p>
+          </details>
+
+          <details>
+            <summary>Pra quem é?</summary>
+            <p>Pra quem cansou de travar e quer um caminho simples e aplicável.</p>
+          </details>
+
+          <details>
+            <summary>Tem “spoiler” aqui?</summary>
+            <p>Não. Aqui é só a prévia. O conteúdo completo fica no material entregue após a compra.</p>
+          </details>
+
+          <details>
+            <summary>Preciso de experiência?</summary>
+            <p>Não. A estrutura é feita pra quem tá começando e quer clareza.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding: 10px 0 54px;">
+      <div class="wrap">
+        <div class="ctaBox">
+          <div class="left">
+            <h2>Pronto pra virar a chave?</h2>
+            <p>
+              Se você continuar do mesmo jeito, o resultado vai ser o mesmo.
+              Clica, garante o acesso e começa hoje.
+            </p>
+          </div>
+
+          <div style="position:relative; z-index:1;">
+            <a class="btn primary" id="btnCheckout2" href="#" target="_blank" rel="noopener">
+              <span class="dot" aria-hidden="true"></span>
+              Comprar agora
+            </a>
+          </div>
+        </div>
+
+        <div class="footer">
+          <div class="wrap" style="padding:0">
+            <div style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+              <span>© <span id="year"></span> — Quebrando o Sistema</span>
+              <span style="color:#ffffff8a;">preto/vermelho • simples • direto</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // liga todos os CTAs no checkout
+    const links = ["ctaTop","btnCheckout1","btnCheckout2"];
+    links.forEach(id => document.getElementById(id).href = CHECKOUT_URL);
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // leve parallax no fundo
+    const chains = document.querySelector(".chains");
+    let raf = null;
+    window.addEventListener("mousemove", (e) => {
+      if (!chains) return;
+      if (raf) cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const x = (e.clientX / window.innerWidth - 0.5) * 8;
+        const y = (e.clientY / window.innerHeight - 0.5) * 6;
+        chains.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      });
+    }, { passive: true });
+  </script>
+</body>
+</html>
